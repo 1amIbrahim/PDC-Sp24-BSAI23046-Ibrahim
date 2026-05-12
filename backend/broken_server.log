@@ -1,0 +1,15 @@
+INFO:     Started server process [27652]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+ERROR:    [Errno 10048] error while attempting to bind on address ('127.0.INFO:     127.0.0.1:63319 - "GET /health HTTP/1.1" 200 OK
+[BROKEN] Calling LLM for 'easy'… server will hang for 60 s
+[BROKEN] Calling LLM for 'easy'… server will hang for 60 s
+INFO:     127.0.0.1:63329 - "POST /api/generate-challenge HTTP/1.1" 200 OK
+Exception in callback _ProactorBasePipeTransport._call_connection_lost(None)
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost(None)>
+Traceback (most recent call last):
+  File "C:\Users\ibrah\AppData\Local\Programs\Python\Python39\lib\asyncio\events.py", line 80, in _run
+    self._context.run(self._callback, *self._args)
+  File "C:\Users\ibrah\AppData\Local\Programs\Python\Python39\lib\asyncio\proactor_events.py", line 162, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host

@@ -1,0 +1,27 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python -c \"import ast, sys; [ast.parse\\(open\\(f\\).read\\(\\)\\) or print\\(f, 'OK'\\) for f in ['broken_fix3.py','fix3_circuit_breaker.py','test_fix3.py']]\")",
+      "Bash(python -c ' *)",
+      "Bash(uv add *)",
+      "Bash(pip install *)",
+      "Bash(python -c \"import uvicorn; print\\('uvicorn:', uvicorn.__version__\\)\")",
+      "Bash(python -c \"import fastapi; print\\('fastapi:', fastapi.__version__\\)\")",
+      "Bash(python -m uvicorn broken_fix3:app --port 8000)",
+      "Bash(echo \"PID: $!\")",
+      "Bash(Start-Sleep -Seconds 3)",
+      "Bash(Invoke-RestMethod -Uri \"http://localhost:8000/health\" -TimeoutSec 3)",
+      "Bash(curl -s http://localhost:8000/health)",
+      "Bash(python test_fix3.py broken)",
+      "Bash(pkill -f \"uvicorn broken_fix3\")",
+      "Bash(python -m uvicorn fix3_circuit_breaker:app --port 8001)",
+      "Bash(curl -s http://localhost:8001/health)",
+      "Bash(python test_fix3.py fixed)",
+      "Bash(pkill -f \"uvicorn fix3_circuit_breaker\")",
+      "Bash(fuser -k 8001/tcp)",
+      "Bash(fuser -k 8000/tcp)",
+      "Bash(curl -s --max-time 2 http://localhost:8001/health)",
+      "Bash(python *)"
+    ]
+  }
+}
